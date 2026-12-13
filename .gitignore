@@ -1,0 +1,5 @@
+rastertotspl
+*.o
+*.ras
+*.tspl
+.DS_Store

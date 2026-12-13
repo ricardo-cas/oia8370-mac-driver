@@ -1,0 +1,147 @@
+*PPD-Adobe: "4.3"
+*FormatVersion: "4.3"
+*FileVersion: "1.0"
+*LanguageVersion: Portuguese
+*LanguageEncoding: ISOLatin1
+*PCFileName: "OIA8370.PPD"
+*Manufacturer: "OIA"
+*Product: "(OIA-8370)"
+*ModelName: "OIA-8370 Label TSPL"
+*ShortNickName: "OIA-8370 Label (TSPL)"
+*NickName: "OIA-8370 Label (TSPL)"
+*PSVersion: "(3010.000) 0"
+*LanguageLevel: "3"
+*ColorDevice: False
+*DefaultColorSpace: Gray
+*FileSystem: False
+*Throughput: "1"
+*LandscapeOrientation: Plus90
+*TTRasterizer: Type42
+*1284DeviceID: "MFG:Printer;MDL:POS Label Printer;CMD:TSPL;"
+*cupsVersion: 2.3
+*cupsManualCopies: True
+*cupsModelNumber: 0
+*cupsFilter: "application/vnd.cups-raster 0 /Library/Printers/OIA/Filter/rastertotspl"
+
+*% ---------------- Tamanho da etiqueta ----------------
+*OpenUI *PageSize/Tamanho da etiqueta: PickOne
+*OrderDependency: 10 AnySetup *PageSize
+*DefaultPageSize: w283h425
+*PageSize w283h425/100 x 150 mm: "<</PageSize[283.46 425.20]/ImagingBBox null>>setpagedevice"
+*PageSize w283h283/100 x 100 mm: "<</PageSize[283.46 283.46]/ImagingBBox null>>setpagedevice"
+*PageSize w283h170/100 x 60 mm: "<</PageSize[283.46 170.08]/ImagingBBox null>>setpagedevice"
+*PageSize w170h113/60 x 40 mm: "<</PageSize[170.08 113.39]/ImagingBBox null>>setpagedevice"
+*PageSize w141h85/50 x 30 mm: "<</PageSize[141.73 85.04]/ImagingBBox null>>setpagedevice"
+*PageSize w113h85/40 x 30 mm: "<</PageSize[113.39 85.04]/ImagingBBox null>>setpagedevice"
+*CloseUI: *PageSize
+
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 10 AnySetup *PageRegion
+*DefaultPageRegion: w283h425
+*PageRegion w283h425/100 x 150 mm: "<</PageSize[283.46 425.20]/ImagingBBox null>>setpagedevice"
+*PageRegion w283h283/100 x 100 mm: "<</PageSize[283.46 283.46]/ImagingBBox null>>setpagedevice"
+*PageRegion w283h170/100 x 60 mm: "<</PageSize[283.46 170.08]/ImagingBBox null>>setpagedevice"
+*PageRegion w170h113/60 x 40 mm: "<</PageSize[170.08 113.39]/ImagingBBox null>>setpagedevice"
+*PageRegion w141h85/50 x 30 mm: "<</PageSize[141.73 85.04]/ImagingBBox null>>setpagedevice"
+*PageRegion w113h85/40 x 30 mm: "<</PageSize[113.39 85.04]/ImagingBBox null>>setpagedevice"
+*CloseUI: *PageRegion
+
+*DefaultImageableArea: w283h425
+*ImageableArea w283h425: "0 0 283.46 425.20"
+*ImageableArea w283h283: "0 0 283.46 283.46"
+*ImageableArea w283h170: "0 0 283.46 170.08"
+*ImageableArea w170h113: "0 0 170.08 113.39"
+*ImageableArea w141h85: "0 0 141.73 85.04"
+*ImageableArea w113h85: "0 0 113.39 85.04"
+
+*DefaultPaperDimension: w283h425
+*PaperDimension w283h425: "283.46 425.20"
+*PaperDimension w283h283: "283.46 283.46"
+*PaperDimension w283h170: "283.46 170.08"
+*PaperDimension w170h113: "170.08 113.39"
+*PaperDimension w141h85: "141.73 85.04"
+*PaperDimension w113h85: "113.39 85.04"
+
+*VariablePaperSize: True
+*MaxMediaWidth: "306"
+*MaxMediaHeight: "1700"
+*HWMargins: 0 0 0 0
+*CustomPageSize True: "pop pop pop <</PageSize[5 -2 roll]/ImagingBBox null>>setpagedevice"
+*ParamCustomPageSize Width: 1 points 57 306
+*ParamCustomPageSize Height: 2 points 57 1700
+*ParamCustomPageSize WidthOffset: 3 points 0 0
+*ParamCustomPageSize HeightOffset: 4 points 0 0
+*ParamCustomPageSize Orientation: 5 int 0 0
+
+*% ---------------- Resolução / cor ----------------
+*OpenUI *Resolution/Resolução: PickOne
+*OrderDependency: 10 AnySetup *Resolution
+*DefaultResolution: 203dpi
+*Resolution 203dpi/203 dpi: "<</HWResolution[203 203]>>setpagedevice"
+*CloseUI: *Resolution
+
+*OpenUI *ColorModel/Cor: PickOne
+*OrderDependency: 10 AnySetup *ColorModel
+*DefaultColorModel: Gray
+*ColorModel Gray/Preto e branco: "<</cupsColorOrder 0/cupsColorSpace 0/cupsBitsPerColor 8>>setpagedevice"
+*CloseUI: *ColorModel
+
+*% ---------------- Opções TSPL ----------------
+*OpenUI *Darkness/Escuridão (densidade): PickOne
+*OrderDependency: 20 AnySetup *Darkness
+*DefaultDarkness: 8
+*Darkness 4/4 - clara: "<</cupsInteger1 4>>setpagedevice"
+*Darkness 6/6: "<</cupsInteger1 6>>setpagedevice"
+*Darkness 8/8 - padrão: "<</cupsInteger1 8>>setpagedevice"
+*Darkness 10/10: "<</cupsInteger1 10>>setpagedevice"
+*Darkness 12/12: "<</cupsInteger1 12>>setpagedevice"
+*Darkness 15/15 - escura: "<</cupsInteger1 15>>setpagedevice"
+*CloseUI: *Darkness
+
+*OpenUI *PrintSpeed/Velocidade: PickOne
+*OrderDependency: 20 AnySetup *PrintSpeed
+*DefaultPrintSpeed: 4
+*PrintSpeed 2/2 pol/s: "<</cupsInteger2 2>>setpagedevice"
+*PrintSpeed 3/3 pol/s: "<</cupsInteger2 3>>setpagedevice"
+*PrintSpeed 4/4 pol/s - padrão: "<</cupsInteger2 4>>setpagedevice"
+*PrintSpeed 5/5 pol/s: "<</cupsInteger2 5>>setpagedevice"
+*PrintSpeed 6/6 pol/s: "<</cupsInteger2 6>>setpagedevice"
+*CloseUI: *PrintSpeed
+
+*OpenUI *LabelGap/Espaço entre etiquetas: PickOne
+*OrderDependency: 20 AnySetup *LabelGap
+*DefaultLabelGap: 2
+*LabelGap 0/0 mm (papel contínuo): "<</cupsInteger3 0>>setpagedevice"
+*LabelGap 2/2 mm - padrão: "<</cupsInteger3 2>>setpagedevice"
+*LabelGap 3/3 mm: "<</cupsInteger3 3>>setpagedevice"
+*CloseUI: *LabelGap
+
+*OpenUI *Direction/Direção de impressão: PickOne
+*OrderDependency: 20 AnySetup *Direction
+*DefaultDirection: 1
+*Direction 1/Normal: "<</cupsInteger4 1>>setpagedevice"
+*Direction 0/Invertida (180°): "<</cupsInteger4 0>>setpagedevice"
+*CloseUI: *Direction
+
+*OpenUI *HOffset/Ajuste horizontal: PickOne
+*OrderDependency: 20 AnySetup *HOffset
+*DefaultHOffset: 8
+*HOffset 0/Sem ajuste: "<</cupsInteger5 0>>setpagedevice"
+*HOffset 8/1 mm para a esquerda - padrão: "<</cupsInteger5 8>>setpagedevice"
+*HOffset 16/2 mm para a esquerda: "<</cupsInteger5 16>>setpagedevice"
+*HOffset 20/2,5 mm para a esquerdaão: "<</cupsInteger5 20>>setpagedevice"
+*HOffset 24/3 mm para a esquerda: "<</cupsInteger5 24>>setpagedevice"
+*HOffset 32/4 mm para a esquerda: "<</cupsInteger5 32>>setpagedevice"
+*CloseUI: *HOffset
+
+*OpenUI *VOffset/Ajuste vertical: PickOne
+*OrderDependency: 20 AnySetup *VOffset
+*DefaultVOffset: 8
+*VOffset 0/Sem ajuste: "<</cupsInteger6 0>>setpagedevice"
+*VOffset 8/1 mm para cima - padrão: "<</cupsInteger6 8>>setpagedevice"
+*VOffset 16/2 mm para cima: "<</cupsInteger6 16>>setpagedevice"
+*VOffset 24/3 mm para cima: "<</cupsInteger6 24>>setpagedevice"
+*CloseUI: *VOffset
+
+*DefaultFont: Courier
+*Font Courier: Standard "(002.004S)" Standard ROM
