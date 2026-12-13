@@ -6,6 +6,7 @@
 *PCFileName: "OIA8370.PPD"
 *Manufacturer: "OIA"
 *Product: "(OIA-8370)"
+*Product: "(LABEL-9X20)"
 *ModelName: "OIA-8370 Label TSPL"
 *ShortNickName: "OIA-8370 Label (TSPL)"
 *NickName: "OIA-8370 Label (TSPL)"
@@ -17,7 +18,7 @@
 *Throughput: "1"
 *LandscapeOrientation: Plus90
 *TTRasterizer: Type42
-*1284DeviceID: "MFG:Printer;MDL:POS Label Printer;CMD:TSPL;"
+*1284DeviceID: "MFG:;CMD:TSPL;MDL:LABEL-9X20;CLS:PRINTER;"
 *cupsVersion: 2.3
 *cupsManualCopies: True
 *cupsModelNumber: 0

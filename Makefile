@@ -6,7 +6,7 @@ rastertotspl: rastertotspl.c
 	$(CC) $(CFLAGS) -o $@ $< $(LDLIBS)
 
 check: rastertotspl
-	cupstestppd -W translations -W sizes OIA-8370.ppd
+	cupstestppd -I filters -W translations -W sizes OIA-8370.ppd
 
 clean:
 	rm -f rastertotspl

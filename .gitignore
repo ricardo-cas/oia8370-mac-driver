@@ -3,3 +3,5 @@ rastertotspl
 *.ras
 *.tspl
 .DS_Store
+build/
+dist/

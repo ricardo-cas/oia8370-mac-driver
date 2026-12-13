@@ -1,0 +1,55 @@
+#!/bin/zsh
+# Roda como root ao final da instalação do .pkg.
+# Cria (ou atualiza) a fila de impressão para cada impressora TSPL USB conectada.
+# Se nenhuma estiver conectada, termina sem erro: o usuário pode adicioná-la
+# depois em Ajustes do Sistema > Impressoras e Scanners.
+
+PPD=/Library/Printers/PPDs/Contents/Resources/OIA-8370.ppd
+MODEL="OIA-8370 Label TSPL"
+log() { echo "[OIA-8370] $*"; }
+
+# Fila que já usa um endereço (para não duplicar)
+queue_for_uri() {
+  lpstat -v 2>/dev/null | awk -v u="$1" '{ uri=$NF; q=$0; sub(/^[^ ]+ [^ ]+ /,"",q); sub(/:.*/,"",q); if (uri==u) print q }' | head -1
+}
+
+# Impressoras USB que anunciam a linguagem TSPL
+typeset -a URIS
+lpinfo -l -v 2>/dev/null | awk '
+  /uri = usb:/ { uri=$NF }
+  /device-id = / && uri != "" { if ($0 ~ /TSPL/) print uri; uri="" }
+' | while read -r u; do URIS+=("$u"); done
+
+# Atualiza filas que já usam este driver (reinstalação/atualização)
+for q in $(lpstat -a 2>/dev/null | awk '{print $1}'); do
+  if lpoptions -p "$q" 2>/dev/null | grep -q "printer-make-and-model='OIA-8370"; then
+    log "Atualizando fila existente: $q"
+    lpadmin -p "$q" -P "$PPD" -E 2>/dev/null
+  fi
+done
+
+if (( ${#URIS} == 0 )); then
+  log "Nenhuma impressora TSPL conectada agora. Adicione depois em Ajustes > Impressoras e Scanners."
+  exit 0
+fi
+
+n=0
+for uri in "${URIS[@]}"; do
+  q=$(queue_for_uri "$uri")
+  if [[ -n "$q" ]]; then
+    log "Configurando fila $q ($uri)"
+    lpadmin -p "$q" -P "$PPD" -E -o printer-error-policy=abort-job
+  else
+    name=OIA8370; (( n > 0 )) && name="OIA8370_$n"
+    while lpstat -p "$name" >/dev/null 2>&1; do n=$((n+1)); name="OIA8370_$n"; done
+    log "Criando fila $name ($uri)"
+    lpadmin -p "$name" -v "$uri" -P "$PPD" -D "OIA-8370 Etiquetas" \
+      -o PageSize=w283h425 -o printer-error-policy=abort-job -E
+    q=$name
+  fi
+  cupsenable "$q" 2>/dev/null
+  cupsaccept "$q" 2>/dev/null
+  n=$((n+1))
+done
+
+exit 0

@@ -1,0 +1,34 @@
+DRIVER DA IMPRESSORA DE ETIQUETAS OIA-8370 PARA MAC
+====================================================
+
+INSTALAR
+1. Ligue a impressora e conecte o cabo USB ao Mac.
+2. Dê dois cliques em "Instalar Driver OIA-8370.pkg".
+3. Siga as telas e digite a senha do Mac quando pedir.
+
+SE APARECER "NÃO FOI POSSÍVEL ABRIR" / "APPLE NÃO PODE VERIFICAR"
+Este instalador é gratuito e não tem assinatura paga da Apple, por isso o macOS
+avisa na primeira vez. Para liberar:
+1. Clique em "OK" (ou "Concluído") no aviso.
+2. Abra Ajustes do Sistema > Privacidade e Segurança.
+3. Role até o fim e clique em "Abrir Mesmo Assim" ao lado do nome do instalador.
+4. Confirme com a senha do Mac e siga a instalação.
+
+DEPOIS DE INSTALAR
+- A impressora aparece como "OIA-8370 Etiquetas" na janela de impressão.
+- Tamanho padrão: 100 x 150 mm. PDF em A4? Marque "Ajustar ao tamanho".
+- Se a impressora não estava conectada durante a instalação: conecte-a, abra
+  Ajustes do Sistema > Impressoras e Scanners > Adicionar impressora, escolha
+  a impressora USB e, em "Usar", selecione "OIA-8370 Label TSPL".
+
+PROBLEMAS COMUNS
+- Impressão clara ou código de barras não lê: aumente "Escuridão" em
+  "Opções da impressora".
+- Impressão deslocada: aperte as guias do rolo e use "Ajuste horizontal /
+  vertical" em "Opções da impressora".
+- Puxa etiquetas em branco: segure o botão FEED para calibrar o sensor.
+
+DESINSTALAR
+Dê dois cliques em "Desinstalar.command" (pede a senha do Mac).
+
+Código-fonte e ajuda: https://github.com/ricardo-cas/oia8370-mac-driver

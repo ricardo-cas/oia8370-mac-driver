@@ -13,9 +13,29 @@ O macOS (CUPS) transforma o documento em uma imagem (raster) e o filtro
 
 - `rastertotspl.c`: filtro CUPS (raster → TSPL)
 - `OIA-8370.ppd`: descrição da impressora (tamanhos e opções)
-- `install.sh`: instala o filtro e o PPD e cria a fila de impressão
+- `install.sh`: instala a partir do código-fonte (para desenvolvedores)
+- `packaging/`: instalador `.pkg`/`.dmg`, desinstalador e script de build
+- `.github/workflows/release.yml`: publica o instalador a cada versão
 
-## Instalação
+## Baixar e instalar (para usuários)
+
+1. Ligue a impressora e conecte o cabo USB ao Mac.
+2. Na página de [Releases](https://github.com/ricardo-cas/oia8370-mac-driver/releases/latest),
+   baixe o **`.dmg`** (recomendado) ou o **`.pkg`** avulso.
+3. Abra o `.dmg` e dê dois cliques em **Instalar Driver OIA-8370.pkg**.
+
+Pronto: a impressora aparece como **OIA-8370 Etiquetas**, com etiqueta 100 × 150 mm
+como padrão. Se ela não estava conectada durante a instalação, conecte-a e adicione em
+*Ajustes do Sistema › Impressoras e Scanners › Adicionar impressora*, escolhendo
+**OIA-8370 Label TSPL** em *Usar*.
+
+### Apareceu "Apple não pode verificar" / "não foi possível abrir"?
+
+O instalador é gratuito e não tem a assinatura paga da Apple, então o macOS avisa na
+primeira vez. Feche o aviso, abra **Ajustes do Sistema › Privacidade e Segurança**, role
+até o fim, clique em **Abrir Mesmo Assim** e digite a senha do Mac.
+
+## Compilar a partir do código (para desenvolvedores)
 
 Requer as Command Line Tools do Xcode (`xcode-select --install`).
 
@@ -31,6 +51,19 @@ sudo ./install.sh MINHA_FILA 'usb:///LABEL-9X20?serial=123'
 ```
 
 Os endereços disponíveis aparecem com `lpinfo -v | grep usb`.
+
+### Gerar o instalador
+
+```bash
+packaging/build.sh 1.0.0     # gera dist/OIA-8370-Driver-1.0.0.pkg e .dmg
+```
+
+Para publicar uma versão, envie uma tag; o GitHub Actions gera o `.pkg`/`.dmg` e cria a
+Release automaticamente:
+
+```bash
+git tag v1.0.0 && git push origin v1.0.0
+```
 
 ## Opções (em "Opções da impressora" na janela de impressão)
 
@@ -65,7 +98,12 @@ lpadmin -p OIA8370 -o Darkness=10 -o HOffset=16
 
 ## Desinstalar
 
+Dê dois cliques em **Desinstalar.command** no `.dmg`, ou rode:
+
 ```bash
-sudo lpadmin -x OIA8370
-sudo rm -rf /Library/Printers/OIA /Library/Printers/PPDs/Contents/Resources/OIA-8370.ppd
+sudo /Library/Printers/OIA/uninstall.sh
 ```
+
+## Licença
+
+MIT. Veja [LICENSE](LICENSE).
