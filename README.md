@@ -1,21 +1,13 @@
-# Driver macOS para a impressora térmica de etiquetas OIA-8370
+# Driver macOS para a impressora térmica de etiquetas OIA-8370 (TSPL)
+
+**Português** | [English](README.en.md)
 
 O fabricante só oferece driver para Windows. Este projeto faz a **OIA-8370** (e
 provavelmente outras impressoras de etiqueta chinesas que falam **TSPL**) imprimir
 no macOS a partir de qualquer programa: PDF, Chrome, Pré-Visualização, Upseller,
-etiquetas da Shopee, do Mercado Livre, do TikTok Shop, dos Correios etc.
+etiquetas da Shopee, do Mercado Livre, do TikTok Shop, da Amazon, dos Correios etc.
 
-## Como funciona
-
-O macOS (CUPS) transforma o documento em uma imagem (raster) e o filtro
-`rastertotspl` converte essa imagem em comandos TSPL (`SIZE`, `GAP`, `DENSITY`,
-`BITMAP`, `PRINT`), que é a linguagem que a impressora entende.
-
-- `rastertotspl.c`: filtro CUPS (raster → TSPL)
-- `OIA-8370.ppd`: descrição da impressora (tamanhos e opções)
-- `install.sh`: instala a partir do código-fonte (para desenvolvedores)
-- `packaging/`: instalador `.pkg`/`.dmg`, desinstalador e script de build
-- `.github/workflows/release.yml`: publica o instalador a cada versão
+Funciona em Macs com Apple Silicon (M1/M2/M3/M4) e Intel.
 
 ## Baixar e instalar (para usuários)
 
@@ -34,6 +26,32 @@ como padrão. Se ela não estava conectada durante a instalação, conecte-a e a
 O instalador é gratuito e não tem a assinatura paga da Apple, então o macOS avisa na
 primeira vez. Feche o aviso, abra **Ajustes do Sistema › Privacidade e Segurança**, role
 até o fim, clique em **Abrir Mesmo Assim** e digite a senha do Mac.
+
+## Minha impressora é compatível?
+
+Se a sua impressora de etiquetas não é uma OIA-8370, ela ainda pode funcionar se usar
+TSPL. Com a impressora conectada por USB, rode no Terminal:
+
+```bash
+lpinfo -l -v | grep -i -B4 tspl
+```
+
+Se aparecer `COMMANDSET:TSPL` (ou `CMD:TSPL`), o driver provavelmente funciona. Muitas
+impressoras genéricas de etiqueta de envio de 100 mm (4") vendidas com marcas diferentes
+usam TSPL a 203 dpi. [Abra uma issue](https://github.com/ricardo-cas/oia8370-mac-driver/issues)
+contando se o seu modelo funcionou, para ajudar outras pessoas.
+
+## Como funciona
+
+O macOS (CUPS) transforma o documento em uma imagem (raster) e o filtro
+`rastertotspl` converte essa imagem em comandos TSPL (`SIZE`, `GAP`, `DENSITY`,
+`BITMAP`, `PRINT`), que é a linguagem que a impressora entende.
+
+- `rastertotspl.c`: filtro CUPS (raster → TSPL)
+- `OIA-8370.ppd`: descrição da impressora (tamanhos e opções)
+- `install.sh`: instala a partir do código-fonte (para desenvolvedores)
+- `packaging/`: instalador `.pkg`/`.dmg`, desinstalador e script de build
+- `.github/workflows/release.yml`: publica o instalador a cada versão
 
 ## Compilar a partir do código (para desenvolvedores)
 
@@ -84,11 +102,14 @@ lpadmin -p OIA8370 -o Darkness=10 -o HOffset=16
 
 ## Problemas comuns
 
+- **Não imprime nada / imprime lixo:** confira se a fila usa o driver "OIA-8370 Label
+  TSPL", e não "Generic PostScript Printer". Impressoras de etiqueta não entendem PostScript.
 - **Impressão deslocada ou cortada:** aperte as guias laterais contra o rolo e
   ajuste "Ajuste horizontal/vertical".
 - **Puxa etiquetas em branco ou para no meio:** segure o botão FEED para a
   impressora calibrar o sensor de etiqueta.
 - **Impressão clara / código de barras não lê:** aumente a "Escuridão".
+- **PDF em A4:** marque "Ajustar ao tamanho" na janela de impressão.
 - **Teste sem driver:** envie TSPL direto para a fila:
 
   ```bash
@@ -107,3 +128,11 @@ sudo /Library/Printers/OIA/uninstall.sh
 ## Licença
 
 MIT. Veja [LICENSE](LICENSE).
+
+---
+
+**Palavras-chave:** driver OIA-8370 Mac, OIA 8370 macOS, impressora térmica de etiquetas
+no Mac, impressora TSPL macOS, driver CUPS TSPL, impressora de etiqueta 100x150 Mac,
+etiqueta de envio 10x15 no Mac, LABEL-9X20, POS Label Printer USB 0416:5011, driver só
+para Windows no Mac, imprimir etiqueta Shopee / Mercado Livre / TikTok Shop / Correios no
+Mac, Apple Silicon.

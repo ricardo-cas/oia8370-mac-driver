@@ -31,4 +31,4 @@ PROBLEMAS COMUNS
 DESINSTALAR
 Dê dois cliques em "Desinstalar.command" (pede a senha do Mac).
 
-Código-fonte e ajuda: https://github.com/ricardo-cas/oia8370-mac-driver
+Código-fonte e ajuda / Source code and help (English): https://github.com/ricardo-cas/oia8370-mac-driver
